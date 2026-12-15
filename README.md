@@ -7,7 +7,7 @@ Pacote Python para modelos DLM com regressoras exógenas, incluindo ajuste, prev
     - cd <PASTA_DO_REPO>
     - pip install -r src/requirements/python_requirements.txt
     - bash build.bash
-    - pip install dist/murabei_models-<VERSION>.tar.gz
+    - pip install dist/bayesian_ts-<VERSION>.tar.gz
 
 - Requisitos principais (definidos no pyproject.toml e requirements):
     - pandas==2.3.1
@@ -23,12 +23,12 @@ Observações:
 - Python mínimo recomendado conforme o ambiente do projeto (definir python_requires no empacotamento, se aplicável).
 
 ## Exemplo rápido
-Exemplo mínimo baseado em src/dlm/zzz__model_example.py com fit, predict, update e cross-validate:
+Exemplo mínimo baseado em src/bayesian_ts/zzz__model_example.py com fit, predict, update e cross-validate:
 
 ```python
 import numpy as np
 import pandas as pd
-from dlm.model import DynamicLinearModel
+from bayesian_ts.model import DynamicLinearModel
 
 # Dados sintéticos
 np.random.seed(123)
@@ -71,7 +71,7 @@ _ = dlm_model.llk
 ```
 
 ## Estrutura do projeto
-- src/dlm/
+- src/bayesian_ts/
     - model.py: implementação principal do modelo DLM
     - data/aux.py: utilitários de dados
     - update/intervention.py: rotinas de atualização/intervenções
@@ -82,7 +82,7 @@ _ = dlm_model.llk
     - test_template.py e data/00__data.parquet para reprodução local
 
 - Empacotamento:
-    - Layout src/, MANIFEST.in e package_data incluindo arquivos .parquet (dlm.data.examples)
+    - Layout src/, MANIFEST.in e package_data incluindo arquivos .parquet (bayesian_ts.data.examples)
 
 - Automação e scripts:
     - bitbucket-pipelines.yml, build.sh, check_local_linter.bash
@@ -104,7 +104,7 @@ _ = dlm_model.llk
 
 ## Guia de uso
 - Importação principal:
-    - from dlm.model import DynamicLinearModel
+    - from bayesian_ts.model import DynamicLinearModel
 
 - Fluxo típico:
     - Preparar X (regressoras) e y (alvo) como pandas/numpy

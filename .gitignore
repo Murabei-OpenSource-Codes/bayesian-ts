@@ -85,3 +85,8 @@ Thumbs.db
 
 # Local blog / marketing drafts (not versioned)
 docs/
+
+# Local development files
+.cursor/*
+.vscode/*
+.claude/*

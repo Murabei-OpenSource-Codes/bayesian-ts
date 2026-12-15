@@ -1,0 +1,34 @@
+image: python:3.12
+
+pipelines:
+  default:
+    - step:
+        name: Ruff Check
+        caches:
+          - pip
+        script:
+          - python -m pip install --upgrade pip
+          - pip install ruff
+          - python -m ruff check
+
+  branches:
+    main:
+      - step:
+          name: Build and publish package on main
+          caches:
+            - pip
+          script:
+            - python -m pip install --upgrade pip
+            - pip install -r requirements.txt || true
+            - pip install poetry
+            - |
+              if grep -qE '^VERSION=' VERSION 2>/dev/null; then
+                export VERSION=$(grep -E '^VERSION=' VERSION | cut -d'=' -f2-)
+              else
+                export VERSION=$(cat VERSION)
+              fi
+            - sed -e 's#{VERSION}#'"${VERSION}"'#g' pyproject_template.toml > pyproject.toml
+            - python -m poetry build
+            - echo "VERSION=${VERSION}"
+            - # build docs (optional): pdoc --docformat="google" src -o ./docs
+            - poetry publish --username __token__ --password "$PYPI_API_TOKEN"

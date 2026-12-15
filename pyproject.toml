@@ -1,10 +1,7 @@
 [project]
 name = "bayesian-ts"
 version = "1.0.1"
-description = (
-    "Bayesian dynamic linear models for time series with exogenous "
-    "regressors, monitoring, and online updates."
-)
+description = "Bayesian dynamic linear models for time series with exogenous regressors, monitoring, and online updates."
 authors = [
     {name = "Áurea Fonseca",email = "aurea.fonseca@murabei.com"},
     {name = "Eduardo Pinheiro",email = "eduardo.pinheiro@murabei.com"},
@@ -71,5 +68,5 @@ no-sections = true
 
 [dependency-groups]
 docs = [
-    "mkdocs (>=1.6.1,<2.0.0)"
+    "mkdocs>=1.6.1,<2.0.0"
 ]

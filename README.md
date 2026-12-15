@@ -120,9 +120,11 @@ A longer runnable script lives at
 
 ## Core API: `DynamicLinearModel`
 
-Import:
+Import (either form):
 
 ```python
+from bayesian_ts import DynamicLinearModel
+# or
 from bayesian_ts.model import DynamicLinearModel
 ```
 
@@ -430,10 +432,11 @@ pytest src/tests
 Ruff settings live in `pyproject.toml` (Google-style docstrings, line
 length 79 for Python sources).
 
-Optional API docs dependency group:
+API reference (after installing the wheel or editable package):
 
 ```bash
-poetry install --with docs
+pip install pdoc
+pdoc --docformat google bayesian_ts -o ./docs
 ```
 
 ---

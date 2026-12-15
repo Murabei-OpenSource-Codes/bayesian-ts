@@ -44,11 +44,10 @@ jobs:
           python -m poetry build
           echo "VERSION=${VERSION}"
 
-          # pdoc imports the package on this interpreter. The wheel
-          # install puts runtime dependencies (tenacity, loguru,
-          # requests, pydantic, pandas) on the same path.
+          # pdoc imports the installed package; the wheel pulls runtime
+          # deps (pandas, numpy, statsmodels, scipy, dynm).
           pip install dist/*.whl
-          pdoc --docformat="google" src/apitube_api -o ./docs
+          pdoc --docformat="google" bayesian_ts -o ./docs
           poetry publish --username __token__ --password "$PYPI_API_TOKEN"
 
       # - name: Upload Pages artifact

@@ -1,7 +1,10 @@
 [project]
 name = "bayesian-ts"
 version = "1.0.1"
-description = ""
+description = (
+    "Bayesian dynamic linear models for time series with exogenous "
+    "regressors, monitoring, and online updates."
+)
 authors = [
     {name = "Áurea Fonseca",email = "aurea.fonseca@murabei.com"},
     {name = "Eduardo Pinheiro",email = "eduardo.pinheiro@murabei.com"},

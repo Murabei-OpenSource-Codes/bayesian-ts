@@ -9,4 +9,4 @@ ipython==9.4.0
 tqdm==4.67.1
 setuptools==80.9.0
 pyarrow==21.0.0
-https://github.com/EduardoGPinheiro/dynm/archive/refs/tags/v0.0.2.zip
+dynm==0.0.4

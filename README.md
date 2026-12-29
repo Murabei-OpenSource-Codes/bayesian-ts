@@ -44,13 +44,17 @@ those live in upstream Pumpwood / Murabei services.
 | Item | Detail |
 |------|--------|
 | Python | `>= 3.12` (see `pyproject.toml`) |
-| Core deps | `pandas`, `numpy`, `statsmodels`, `scipy`, `dynm`, … |
+| Runtime deps | `pandas`, `numpy`, `statsmodels`, `scipy`, `tqdm`, |
+|              | `pyarrow`, `dynm` (PEP 508 ranges in `pyproject.toml`) |
 
 ---
 
 ## Installation
 
-### From PyPI (when published)
+### From PyPI
+
+Releases on `main` are built and published via GitHub Actions. Install
+from [PyPI](https://pypi.org/project/bayesian-ts/):
 
 ```bash
 python -m pip install --upgrade pip
@@ -60,13 +64,14 @@ pip install bayesian-ts
 ### Editable install (development)
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/Murabei-OpenSource-Codes/bayesian-ts.git
 cd bayesian-ts
 python -m venv .venv
 source .venv/bin/activate
 pip install poetry
 poetry install
-# or: pip install -e .
+pip install pytest
+# or: pip install -e . && pip install pytest
 ```
 
 ### Local wheel build
@@ -421,18 +426,22 @@ src/tests/
 
 ## Development
 
+Install the package in editable mode first (see above). Tests require
+`pytest`, which is not a runtime dependency.
+
 ```bash
 # Lint (Ruff: PEP8, docstrings, isort, pandas-vet, bandit)
 ./check_local_linter.bash
 
-# Tests
+# Tests (after: pip install pytest)
 pytest src/tests
 ```
 
 Ruff settings live in `pyproject.toml` (Google-style docstrings, line
 length 79 for Python sources).
 
-API reference (after installing the wheel or editable package):
+API reference (after installing the wheel or editable package). HTML docs
+are generated locally; GitHub Pages deploy in CI is not enabled yet.
 
 ```bash
 pip install pdoc
@@ -445,6 +454,10 @@ pdoc --docformat google bayesian_ts -o ./docs
 
 Áurea Fonseca, Eduardo Pinheiro, Izabel Nolau, and Lucas Ribeiro
 Magalhaes (Murabei).
+
+## Changelog
+
+Release history: [changelog.md](changelog.md).
 
 ## Related reading
 

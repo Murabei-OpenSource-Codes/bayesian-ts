@@ -1,6 +1,6 @@
 [project]
 name = "bayesian-ts"
-version = "0.0.1"
+version = "0.0.2"
 description = "Bayesian dynamic linear models for time series with exogenous regressors, monitoring, and online updates."
 authors = [
     {name = "Áurea Fonseca",email = "aurea.fonseca@murabei.com"},
@@ -10,16 +10,18 @@ authors = [
 ]
 
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.16"
 dependencies = [
-    "pandas>=2.3.1,<3",
+    "pandas>=2.3.1,<4",
     "numpy>=2.3.2,<3",
-    "statsmodels>=0.14.5,<1",
-    "scipy>=1.16.1,<2",
+    "statsmodels>=0.15.0,<1",
+    "scipy>=1.18.1,<2",
     "tqdm>=4.67.1,<5",
-    "pyarrow>=21.0.0,<23",
     "dynm>=0.0.4,<0.1",
 ]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=21.0.0,<28"]
 
 [tool.poetry]
 packages = [{include = "bayesian_ts", from = "src"}]

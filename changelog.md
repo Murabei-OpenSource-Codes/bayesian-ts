@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Runtime dependencies — allow `pandas` 3.x; raise floors for `scipy`
+  and `statsmodels` so Python 3.15 can use prebuilt wheels on Windows;
+  `pyarrow` moved to optional extra `parquet` (unused by `bayesian_ts`).
+- `requires-python` — document support through 3.15 (`<3.16`).
+
 ## [0.0.1] - 2026-12-29
 
 ### Added

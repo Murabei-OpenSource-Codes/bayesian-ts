@@ -43,9 +43,16 @@ those live in upstream Pumpwood / Murabei services.
 
 | Item | Detail |
 |------|--------|
-| Python | `>= 3.12` (see `pyproject.toml`) |
-| Runtime deps | `pandas`, `numpy`, `statsmodels`, `scipy`, `tqdm`, |
-|              | `pyarrow`, `dynm` (PEP 508 ranges in `pyproject.toml`) |
+| Python | `3.12`–`3.15` (`requires-python` in `pyproject.toml`; CI tests |
+|          | `3.12`) |
+| Runtime deps | `pandas`, `numpy`, `statsmodels`, `scipy`, `tqdm`, `dynm` |
+| Optional | `pip install bayesian-ts[parquet]` for `pyarrow` (not used by |
+|          | the library runtime) |
+
+On **Python 3.15** (especially Windows), use a recent pip so it can
+select wheels for `scipy`, `statsmodels`, and `pandas`. **Windows
+ARM64** may still need to build `pyarrow` from source if you install the
+`parquet` extra.
 
 ---
 
